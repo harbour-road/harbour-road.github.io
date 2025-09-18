@@ -1,0 +1,91 @@
+/* Copilot color palette */
+:root {
+  --copilot-cream: #dcd7be;
+  --copilot-dark: #211d17;
+  --copilot-brown: #5c5848;
+  --copilot-tan: #afab95;
+  --copilot-gray: #888371;
+  --copilot-light-cream: #ebe6cb;
+  --copilot-dark-gray: #343331;
+  --copilot-light: #e6e1cf;
+  --copilot-light-tan: #cbc6af;
+}
+
+/* Copilot rule: Only use colors from the defined palette above for backgrounds, text, borders, and accents. */
+/* Harbour Road Restaurant - Custom Styles */
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 0.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar img {
+  height: 48px;
+  border-radius: 8px;
+}
+.navbar-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ff9800;
+  letter-spacing: 1px;
+}
+.menu-section {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  padding: 2rem 2.5rem;
+}
+.menu-section h2 {
+  color: #ff9800;
+  font-size: 1.3rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #ffe0b2;
+  padding-bottom: 0.5rem;
+}
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+.menu-item:last-child {
+  border-bottom: none;
+}
+.dish-name {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #333;
+}
+.price {
+  color: #ff9800;
+  font-size: 1rem;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .menu-section {
+    padding: 1rem 0.5rem;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+  }
+}
