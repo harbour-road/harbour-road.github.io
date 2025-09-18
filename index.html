@@ -7,92 +7,115 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="custom.css">
+  <script src="menu-data.js"></script>
 </head>
 <body>
-
-  <!-- Hero Section with Menu -->
+  <div class="vintage-bg"></div>
+  <script>
+    // Add animated sparkles for a richer effect
+    function createSparkle(x, y, size, delay) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'vintage-sparkle';
+      sparkle.style.left = x + 'vw';
+      sparkle.style.top = y + 'vh';
+      sparkle.style.width = size + 'px';
+      sparkle.style.height = size + 'px';
+      sparkle.style.animationDelay = delay + 's';
+      document.body.appendChild(sparkle);
+    }
+    for (let i = 0; i < 18; i++) {
+      createSparkle(
+        Math.random() * 100,
+        Math.random() * 100,
+        10 + Math.random() * 24,
+        Math.random() * 6
+      );
+    }
+    // Interactive sparkle movement
+    document.body.addEventListener('mousemove', function(e) {
+      document.querySelectorAll('.vintage-sparkle').forEach(sparkle => {
+        const dx = (e.clientX / window.innerWidth - parseFloat(sparkle.style.left) / 100) * 8;
+        const dy = (e.clientY / window.innerHeight - parseFloat(sparkle.style.top) / 100) * 8;
+        sparkle.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+    });
+  </script>
+  <!-- Hero Section with Show Menu Button -->
   <section class="py-20 text-center flex items-center justify-center flex-col min-h-[50vh]" style="background-color: var(--copilot-cream);">
     <div class="flex flex-col items-center justify-center h-full w-full">
-  <img src="logo.png" alt="Restaurant Logo" style="height: 70%; max-height: 300px; width: auto; margin-bottom: 1.5rem;">
-  <h1 style="font-size: 3rem; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--copilot-dark);">Welcome to Harbour Road</h1>
-  <p style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 36rem; color: var(--copilot-gray);">Delicious food, cozy atmosphere, and friendly service. Experience the best in town!</p>
-      <!-- Menu Section moved here -->
-  <section id="menu" class="w-full mt-8">
-        <div class="max-w-4xl mx-auto">
-          <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--copilot-brown);">Our Menu</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 style="margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; color: var(--copilot-dark);">Fried Rice</h3>
-              <table style="width: 100%; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background-color: var(--copilot-light-tan); color: var(--copilot-dark);">
-                <thead style="background-color: var(--copilot-tan); color: var(--copilot-dark);">
-                  <tr>
-                    <th class="px-4 py-2 text-left">Dish</th>
-                    <th class="px-4 py-2 text-left">Price (Half)</th>
-                    <th class="px-4 py-2 text-left">Price (Full)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Chicken Fried Rice</td>
-                    <td class="px-4 py-2">Rs 950</td>
-                    <td class="px-4 py-2">Rs 1500</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Sea Food Fried Rice</td>
-                    <td class="px-4 py-2">Rs 950</td>
-                    <td class="px-4 py-2">Rs 1500</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">All Mixed Fried Rice</td>
-                    <td class="px-4 py-2">Rs 1000</td>
-                    <td class="px-4 py-2">Rs 1500</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Nasi Goreng Rice</td>
-                    <td class="px-4 py-2">Rs 1300</td>
-                    <td class="px-4 py-2">Rs 1600</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div>
-              <h3 style="margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; color: var(--copilot-dark);">Kottu Dishes</h3>
-              <table style="width: 100%; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background-color: var(--copilot-light-tan); color: var(--copilot-dark);">
-                <thead style="background-color: var(--copilot-tan); color: var(--copilot-dark);">
-                  <tr>
-                    <th class="px-4 py-2 text-left">Dish</th>
-                    <th class="px-4 py-2 text-left">Price (Half)</th>
-                    <th class="px-4 py-2 text-left">Price (Full)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Chicken Kottu</td>
-                    <td class="px-4 py-2">Rs 950</td>
-                    <td class="px-4 py-2">Rs 1200</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Sea Food Kottu</td>
-                    <td class="px-4 py-2">Rs 950</td>
-                    <td class="px-4 py-2">Rs 1300</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">All Mixed Meat Kottu</td>
-                    <td class="px-4 py-2">Rs 1100</td>
-                    <td class="px-4 py-2">Rs 1400</td>
-                  </tr>
-                  <tr style="border-top: 1px solid var(--copilot-gray);">
-                    <td class="px-4 py-2">Cheese Chicken Kottu</td>
-                    <td class="px-4 py-2">Rs 1300</td>
-                    <td class="px-4 py-2">Rs 1500</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
+      <img src="logo.png" alt="Restaurant Logo" style="height: 70%; max-height: 300px; width: auto; margin-bottom: 1.5rem;">
+      <h1 style="font-size: 3rem; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--copilot-dark);">Welcome to Harbour Road</h1>
+      <p style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 36rem; color: var(--copilot-gray);">Delicious food, cozy atmosphere, and friendly service. Experience the best in town!</p>
+      <button id="showMenuBtn" class="px-6 py-3 rounded-lg font-bold text-white bg-yellow-700 hover:bg-yellow-800 shadow-lg transition-all duration-200" style="margin-bottom:2rem;">Show Menu</button>
     </div>
   </section>
+  <!-- Modal for Menu -->
+  <div id="menuModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+  <div id="modalContent" class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full p-8 relative overflow-y-auto transform scale-95 opacity-0 transition-all duration-300" style="max-height:90vh; will-change: transform, opacity;">
+  <button id="closeMenuBtn" class="absolute top-4 right-4 text-2xl font-bold text-gray-700 hover:text-red-600">&times;</button>
+  <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--copilot-brown);">Our Menu</h2>
+  <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+    </div>
+  </div>
+  <script>
+    // Modal show/hide logic with animation
+    const showMenuBtn = document.getElementById('showMenuBtn');
+    const menuModal = document.getElementById('menuModal');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal() {
+      menuModal.classList.remove('hidden');
+      setTimeout(() => {
+        modalContent.style.transition = 'transform 0.5s cubic-bezier(.22,1,.36,1), opacity 0.4s cubic-bezier(.22,1,.36,1)';
+        modalContent.style.transform = 'scale(1)';
+        modalContent.style.opacity = '1';
+        modalContent.classList.remove('scale-95', 'opacity-0');
+        modalContent.classList.add('scale-100', 'opacity-100');
+      }, 10);
+      // Load menu items from JS object
+      const menuGrid = document.getElementById('menuGrid');
+      menuGrid.innerHTML = '';
+      menuItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'group bg-gradient-to-br from-yellow-50 via-white to-yellow-100 rounded-2xl shadow-2xl overflow-hidden flex flex-col items-center p-5 transition-transform duration-300 hover:scale-105 hover:shadow-yellow-400/40 hover:shadow-2xl cursor-pointer';
+        let optionsHtml = '';
+        if (item.options && item.options.length) {
+          optionsHtml = '<div class="flex flex-col items-center">' +
+            item.options.map(opt => `<span class="mb-1 text-yellow-700">${opt.label}: <span class="font-bold">Rs ${opt.price}</span></span>`).join('') +
+            '</div>';
+        }
+        card.innerHTML = `
+          <div class="w-full h-40 mb-4 rounded-xl overflow-hidden flex items-center justify-center bg-yellow-100">
+            <img src="${item.image}" alt="${item.name}" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-300">
+          </div>
+          <h3 class="font-extrabold text-xl mb-2 text-yellow-900 group-hover:text-yellow-700">${item.name}</h3>
+          <p class="text-sm text-yellow-800 mb-2 text-center">${item.description}</p>
+          ${optionsHtml}
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function closeModal() {
+      // Normal smooth scale/fade animation
+      modalContent.style.transition = 'transform 0.5s cubic-bezier(.22,1,.36,1), opacity 0.4s cubic-bezier(.22,1,.36,1)';
+      modalContent.style.transform = 'scale(0.95)';
+      modalContent.style.opacity = '0';
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        // Reset transform for next open
+        modalContent.style.transform = 'scale(0.95)';
+        menuModal.classList.add('hidden');
+      }, 500);
+    }
+
+    showMenuBtn.addEventListener('click', openModal);
+    closeMenuBtn.addEventListener('click', closeModal);
+    menuModal.addEventListener('click', (e) => {
+      if (e.target === menuModal) closeModal();
+    });
+  </script>
 </body>
 </html>

@@ -1,3 +1,98 @@
+.vintage-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0%, #ffe0b2 60%, #ffd700 90%, transparent 100%);
+  box-shadow: 0 0 12px 4px #fffbe6, 0 0 24px 8px #ffe0b2;
+  opacity: 0.6;
+  filter: blur(0.5px) brightness(1.2);
+  pointer-events: none;
+  animation: sparkleTwinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleTwinkle {
+  0% { opacity: 0.4; filter: blur(1px) brightness(1.1); }
+  20% { opacity: 0.8; filter: blur(0.2px) brightness(1.3); }
+  50% { opacity: 1; filter: blur(0px) brightness(1.5); }
+  80% { opacity: 0.7; filter: blur(0.3px) brightness(1.2); }
+  100% { opacity: 0.5; filter: blur(1px) brightness(1.1); }
+}
+.vintage-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #fffbe6 0%, #dcd7be 40%, transparent 80%),
+    radial-gradient(circle at 80% 70%, #ffe0b2 0%, #cbc6af 40%, transparent 80%),
+    repeating-linear-gradient(135deg, var(--copilot-light-cream), var(--copilot-light-cream) 40px, var(--copilot-tan) 40px, var(--copilot-tan) 80px);
+  opacity: 0.85;
+  animation: bgMove 18s linear infinite;
+}
+
+.vintage-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e1 0%, #ffe0b2 80%, transparent 100%);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: sparkleFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleFloat {
+  0% { transform: scale(1) translateY(0); opacity: 0.7; }
+  50% { transform: scale(1.2) translateY(-20px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 0.7; }
+}
+/* Dish card styles moved from index.html */
+.dish-card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dish-card:nth-child(even) {
+  background-color: var(--copilot-light-tan);
+}
+.dish-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.dish-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.dish-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow: hidden;
+  text-align: left;
+}
+.dish-table th, .dish-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: middle;
+}
+.dish-table th {
+  background-color: #f7f7f7;
+  font-weight: 600;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+.dish-table tr:last-child td {
+  border-bottom: none;
+}
 /* Copilot color palette */
 :root {
   --copilot-cream: #dcd7be;
@@ -12,13 +107,55 @@
 }
 
 /* Copilot rule: Only use colors from the defined palette above for backgrounds, text, borders, and accents. */
+/* Vintage-styled active background for menu cards */
+.menu-card-active {
+  background: repeating-linear-gradient(135deg, var(--copilot-light-cream), var(--copilot-light-cream) 20px, var(--copilot-tan) 20px, var(--copilot-tan) 40px);
+  box-shadow: 0 0 0 4px var(--copilot-brown), 0 8px 32px rgba(92,88,72,0.10);
+  border: 2px solid var(--copilot-brown);
+  filter: sepia(0.15) contrast(1.05);
+}
 /* Harbour Road Restaurant - Custom Styles */
 body {
   font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  background: var(--copilot-cream);
   color: #222;
   margin: 0;
   padding: 0;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated interactive background */
+.vintage-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, var(--copilot-light-cream), var(--copilot-light-cream) 40px, var(--copilot-tan) 40px, var(--copilot-tan) 80px);
+  opacity: 0.7;
+  animation: bgMove 16s linear infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 200px; }
+}
+
+/* Floating interactive dots */
+.vintage-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--copilot-brown);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: dotFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes dotFloat {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-40px) scale(1.2); }
+}
 }
 .navbar {
   background: #fff;
